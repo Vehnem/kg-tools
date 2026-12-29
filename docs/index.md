@@ -63,14 +63,20 @@ The markdown catalog in the repository is <a href="https://github.com/vehnem/kg-
 
 <h2 id="kgpipe-tasks">KGpipe tasks</h2>
 
-<p>Pytest cases live under <code>tools/&lt;id&gt;/kgpipe/tests/</code> and are <strong>not</strong>
-run in CI. Generate <code>catalog/reports/kgpipe-tasks.json</code> locally with
-<code>python _scripts/manage.py kgpipe-test</code>, then regenerate this page.
-Last report: never.</p>
+<p>Only recorded test runs count as evidence. A listed task, a matching image
+name or a successful build does not. <strong>Direct task test</strong> calls the
+task function on small files. <strong>KGpipe run</strong> executes a pipeline
+with <code>kgpipe exec</code> and checks its execution report. Docker smoke tests
+are not counted. The tool's maintenance status is in the table above.</p>
+
+<p>Results come from <code>python _scripts/manage.py kgpipe-test</code>, which is
+<strong>not</strong> run in CI. <em>Outdated</em> means the tool's wrapper or task
+files changed after the run. No results are recorded.</p>
 
 <div class="catalog-stats" aria-label="KGpipe task summary">
   <div class="catalog-stat"><strong>18</strong><span>tasks</span></div>
-  <div class="catalog-stat"><strong>1</strong><span>with pytest</span></div>
+  <div class="catalog-stat"><strong>3</strong><span>defined here</span></div>
+  <div class="catalog-stat"><strong>0</strong><span>passed in KGpipe</span></div>
 </div>
 
 <label for="task-filter">Search tasks</label>
@@ -86,29 +92,30 @@ Last report: never.</p>
 <th>Task</th>
 <th>Tool</th>
 <th>Defined</th>
-<th>Pytest</th>
-<th>Report</th>
+<th>Direct task test</th>
+<th>KGpipe run</th>
+<th>Tested with</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><code>agreementmaker_ontology_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/agreementmaker/README.md">agreementmaker</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>corenlp_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/corenlp/README.md">corenlp</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>corenlp_kbp_extraction</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/corenlp/README.md">corenlp</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>corenlp_openie_extraction</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/corenlp/README.md">corenlp</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>dbpedia_spotlight_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/dbpedia-spotlight/README.md">dbpedia-spotlight</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>dbpedia_spotlight_ner_nel</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/dbpedia-spotlight/README.md">dbpedia-spotlight</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>falcon_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/falcon/README.md">falcon</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>falcon_ner_nel_rl</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/falcon/README.md">falcon</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>paris_entity_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>paris_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>jedai_semantic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">local</a></td><td>—</td><td>—</td></tr>
-<tr><td><code>jedai_syntactic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">local</a></td><td>—</td><td>—</td></tr>
-<tr><td><code>kgtools_pyjedai_csv_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td>ref</td><td>yes</td><td>—</td></tr>
-<tr><td><code>pyjedai_entity_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>pyjedai_entity_matching_v2</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>rebel_extraction</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/rebel/README.md">rebel</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>valentine_csv_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/valentine/README.md">valentine</a></td><td>ref</td><td>—</td><td>—</td></tr>
-<tr><td><code>valentine_csv_matching_v2</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/valentine/README.md">valentine</a></td><td>ref</td><td>—</td><td>—</td></tr>
+<tr><td><code>agreementmaker_ontology_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/agreementmaker/README.md">agreementmaker</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>corenlp_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/corenlp/README.md">corenlp</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>corenlp_kbp_extraction</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/corenlp/README.md">corenlp</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>corenlp_openie_extraction</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/corenlp/README.md">corenlp</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>dbpedia_spotlight_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/dbpedia-spotlight/README.md">dbpedia-spotlight</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>dbpedia_spotlight_ner_nel</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/dbpedia-spotlight/README.md">dbpedia-spotlight</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>falcon_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/falcon/README.md">falcon</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>falcon_ner_nel_rl</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/falcon/README.md">falcon</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>paris_entity_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>paris_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>jedai_semantic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">here</a>, stub</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>jedai_syntactic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">here</a>, stub</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>kgtools_pyjedai_csv_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">here</a></td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>pyjedai_entity_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>pyjedai_entity_matching_v2</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>rebel_extraction</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/rebel/README.md">rebel</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>valentine_csv_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/valentine/README.md">valentine</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>valentine_csv_matching_v2</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/valentine/README.md">valentine</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 </tbody>
 </table>
 </div>

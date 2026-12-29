@@ -18,6 +18,7 @@ MODULE = TOOL / "kgtools_pyjedai.py"
 CATALOG = TOOL / "pipeline" / "pipeline.yaml"
 FIXTURES = TOOL / "tests" / "fixtures"
 TASK = "kgtools_pyjedai_csv_matching"
+EVIDENCE = pytest.mark.kgpipe_evidence(tool="pyjedai", task=TASK)
 
 
 def kgpipe(command, data_dir, *options):
@@ -48,6 +49,7 @@ def test_plan_resolves_the_external_task(tmp_path):
 
 
 @pytest.mark.kgpipe
+@EVIDENCE
 def test_execution_output_and_report(tmp_path):
     done = kgpipe("exec", tmp_path)
     assert done.returncode == 0, log(done)
@@ -61,6 +63,7 @@ def test_execution_output_and_report(tmp_path):
 
 
 @pytest.mark.kgpipe
+@EVIDENCE
 def test_failed_tool_is_reported(tmp_path):
     done = kgpipe("exec", tmp_path, "--input", str(FIXTURES / "malformed.csv"))
     assert done.returncode == 1, log(done)
