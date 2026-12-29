@@ -1,0 +1,17 @@
+<http://example.org/person/lovelace> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://kg.org/ontology/Person> .
+<http://example.org/person/lovelace> <http://www.w3.org/2000/01/rdf-schema#label> "Ada Lovelace" .
+<http://example.org/person/lovelace> <http://kg.org/ontology/birthYear> "1816"^^<http://www.w3.org/2001/XMLSchema#gYear> .
+<http://example.org/person/babbage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://kg.org/ontology/Person> .
+<http://example.org/person/babbage> <http://www.w3.org/2000/01/rdf-schema#label> "Charles Babage" .
+<http://example.org/person/babbage> <http://kg.org/ontology/collaboratedWith> <http://example.org/person/lovelace> .
+<http://example.org/person/hopper> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://kg.org/ontology/Person> .
+<http://example.org/person/hopper> <http://www.w3.org/2000/01/rdf-schema#label> "Grace B. M. Hopper" .
+<http://example.org/person/hopper> <http://kg.org/ontology/deathYear> "1992"^^<http://www.w3.org/2001/XMLSchema#gYear> .
+<http://example.org/person/turing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://kg.org/ontology/Person> .
+<http://example.org/person/turing> <http://www.w3.org/2000/01/rdf-schema#label> "A. Turing" .
+<http://example.org/person/turing> <http://kg.org/ontology/birthYear> "1912"^^<http://www.w3.org/2001/XMLSchema#gYear> .
+<http://example.org/person/zuse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://kg.org/ontology/Person> .
+<http://example.org/person/zuse> <http://www.w3.org/2000/01/rdf-schema#label> "Konrad Zuse" .
+<http://example.org/person/zuse> <http://kg.org/ontology/birthYear> "1910"^^<http://www.w3.org/2001/XMLSchema#gYear> .
+<http://example.org/person/unnamed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://kg.org/ontology/Person> .
+<http://example.org/person/unnamed> <http://kg.org/ontology/birthYear> "1900"^^<http://www.w3.org/2001/XMLSchema#gYear> .

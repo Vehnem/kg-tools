@@ -1,0 +1,7 @@
+task: kgtools_lexical_rdf_matching
+description: Two equal seed candidates, the smaller IRI wins
+inputs:
+  source: fixtures/ambiguous_source.nt
+  kg: fixtures/ambiguous_seed.nt
+outputs:
+  output: fixtures/matches_ambiguous.json

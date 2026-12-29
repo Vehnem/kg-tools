@@ -1,0 +1,7 @@
+task: kgtools_lexical_rdf_matching
+description: Unrelated and missing labels give an empty result
+inputs:
+  source: fixtures/no_match_source.nt
+  kg: fixtures/no_match_seed.nt
+outputs:
+  output: fixtures/no_matches.json

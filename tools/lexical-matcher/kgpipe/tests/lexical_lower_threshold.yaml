@@ -1,0 +1,9 @@
+task: kgtools_lexical_rdf_matching
+description: One more link at a lower threshold
+inputs:
+  source: ../example/source.nt
+  kg: ../example/seed.nt
+outputs:
+  output: fixtures/matches_070.json
+config:
+  similarity_threshold: 0.7

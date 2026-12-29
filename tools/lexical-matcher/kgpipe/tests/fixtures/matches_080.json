@@ -1,0 +1,24 @@
+{
+  "matches": [
+    {
+      "id_1": "http://example.org/person/babbage",
+      "id_2": "http://kg.org/resource/babbage",
+      "score": 0.903226,
+      "id_type": "entity"
+    },
+    {
+      "id_1": "http://example.org/person/hopper",
+      "id_2": "http://kg.org/resource/hopper",
+      "score": 0.866667,
+      "id_type": "entity"
+    },
+    {
+      "id_1": "http://example.org/person/lovelace",
+      "id_2": "http://kg.org/resource/ada",
+      "score": 1.0,
+      "id_type": "entity"
+    }
+  ],
+  "blocks": [],
+  "clusters": []
+}

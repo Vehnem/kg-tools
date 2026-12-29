@@ -11,17 +11,17 @@ description: Searchable catalog of knowledge graph integration tools.
 The markdown catalog in the repository is <a href="https://github.com/vehnem/kg-tools/blob/main/tools/README.md">tools/README.md</a>.</p>
 
 <div class="catalog-stats" aria-label="Catalog summary">
-  <div class="catalog-stat"><strong>20</strong><span>tools</span></div>
+  <div class="catalog-stat"><strong>21</strong><span>tools</span></div>
   <div class="catalog-stat"><strong>6</strong><span>featured</span></div>
   <div class="catalog-stat"><strong>9</strong><span>wrappers</span></div>
-  <div class="catalog-stat"><strong>8</strong><span>KGpipe</span></div>
-  <div class="catalog-stat catalog-stat-status"><span class="label label-green">7 maintained</span><span class="label label-yellow">11 experimental</span><span class="label label-red">2 deprecated</span></div>
+  <div class="catalog-stat"><strong>9</strong><span>KGpipe</span></div>
+  <div class="catalog-stat catalog-stat-status"><span class="label label-green">7 maintained</span><span class="label label-yellow">12 experimental</span><span class="label label-red">2 deprecated</span></div>
 </div>
 
 <label for="catalog-filter">Search</label>
 <input type="search" id="catalog-filter" placeholder="Filter tools…" aria-controls="tool-catalog" autocomplete="off" data-catalog-filter="tool-catalog" data-catalog-visible="catalog-visible" data-catalog-empty="catalog-empty">
 
-<p id="catalog-shown"><span id="catalog-visible">20</span> shown</p>
+<p id="catalog-shown"><span id="catalog-visible">21</span> shown</p>
 <p id="catalog-empty" hidden>No tools match.</p>
 
 <div class="catalog-table-wrap">
@@ -45,6 +45,7 @@ The markdown catalog in the repository is <a href="https://github.com/vehnem/kg-
 <tr><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/flora/README.md">FLORA</a></td><td>Ontology matching with FLORA.</td><td>Entity resolution</td><td><span class="label label-yellow">experimental</span></td><td>yes</td><td>—</td></tr>
 <tr><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/jedai/README.md">JedAI</a></td><td>Legacy JedAI scripts; prefer pyjedai.</td><td>Entity resolution</td><td><span class="label label-red">deprecated</span></td><td>—</td><td>—</td></tr>
 <tr><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/karma/README.md">Karma</a></td><td>Wrapper placeholder for Web-Karma.</td><td>Structure transformation</td><td><span class="label label-yellow">experimental</span></td><td>—</td><td>—</td></tr>
+<tr><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/lexical-matcher/README.md">Lexical matcher</a></td><td>CPU-only baseline that matches RDF entities by label similarity.</td><td>Entity resolution</td><td><span class="label label-yellow">experimental</span></td><td>—</td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/lexical-matcher/kgpipe">defined here</a></td></tr>
 <tr><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/limes/README.md">LIMES</a></td><td>Link discovery and schema matching.</td><td>Schema alignment, Visualization</td><td><span class="label label-yellow">experimental</span></td><td>—</td><td>—</td></tr>
 <tr><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/magellan/README.md">Magellan</a></td><td>Data integration and matching toolkit.</td><td>Entity resolution</td><td><span class="label label-yellow">experimental</span></td><td>—</td><td>—</td></tr>
 <tr><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">PARIS</a> <span class="label label-blue">featured</span></td><td>Ontology and schema alignment via probabilistic matching.</td><td>Entity resolution, Schema alignment</td><td><span class="label label-green">maintained</span></td><td>yes</td><td><code>paris_entity_matching</code>, <code>paris_exchange</code></td></tr>
@@ -74,15 +75,15 @@ are not counted. The tool's maintenance status is in the table above.</p>
 files changed after the run. Last report: 2026-12-29T23:21:19Z.</p>
 
 <div class="catalog-stats" aria-label="KGpipe task summary">
-  <div class="catalog-stat"><strong>18</strong><span>tasks</span></div>
-  <div class="catalog-stat"><strong>3</strong><span>defined here</span></div>
+  <div class="catalog-stat"><strong>19</strong><span>tasks</span></div>
+  <div class="catalog-stat"><strong>4</strong><span>defined here</span></div>
   <div class="catalog-stat"><strong>1</strong><span>passed in KGpipe</span></div>
 </div>
 
 <label for="task-filter">Search tasks</label>
 <input type="search" id="task-filter" placeholder="Filter tasks…" aria-controls="task-catalog" autocomplete="off" data-catalog-filter="task-catalog" data-catalog-visible="task-visible" data-catalog-empty="task-empty">
 
-<p id="task-shown"><span id="task-visible">18</span> shown</p>
+<p id="task-shown"><span id="task-visible">19</span> shown</p>
 <p id="task-empty" hidden>No tasks match.</p>
 
 <div class="catalog-table-wrap">
@@ -106,6 +107,7 @@ files changed after the run. Last report: 2026-12-29T23:21:19Z.</p>
 <tr><td><code>dbpedia_spotlight_ner_nel</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/dbpedia-spotlight/README.md">dbpedia-spotlight</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>falcon_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/falcon/README.md">falcon</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>falcon_ner_nel_rl</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/falcon/README.md">falcon</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>kgtools_lexical_rdf_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/lexical-matcher/README.md">lexical-matcher</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/lexical-matcher/kgpipe">here</a></td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>paris_entity_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>paris_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>jedai_semantic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">here</a>, stub</td><td>untested</td><td>untested</td><td>—</td></tr>

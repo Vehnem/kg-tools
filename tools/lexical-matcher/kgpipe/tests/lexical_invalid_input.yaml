@@ -1,0 +1,8 @@
+task: kgtools_lexical_rdf_matching
+description: Unreadable RDF fails and leaves no output
+inputs:
+  source: fixtures/malformed.nt
+  kg: fixtures/no_match_seed.nt
+outputs:
+  output: fixtures/no_matches.json
+expect_error: Cannot read N-Triples

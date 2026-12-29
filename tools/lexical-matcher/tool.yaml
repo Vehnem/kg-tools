@@ -1,0 +1,13 @@
+id: lexical-matcher
+name: Lexical matcher
+kind:
+  - python_package
+categories:
+  - EntityResolution
+status: experimental
+description: CPU-only baseline that matches RDF entities by label similarity.
+upstream:
+  url: https://github.com/vehnem/kg-tools
+ci:
+  docker_build: false
+  docker_test: false
