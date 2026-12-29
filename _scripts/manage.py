@@ -58,13 +58,13 @@ def main():
         status = run(python, str(SCRIPTS_DIR / "validate_catalog.py"))
         if status:
             return status
-        for script in ("gen_readme.py", "gen_pages.py"):
+        for script in ("gen_readme.py", "gen_pages.py", "gen_ci.py"):
             status = run(python, str(SCRIPTS_DIR / script), "--check")
             if status:
                 return status
         return 0
     if args.command in ("build", "test"):
-        return run(str(SCRIPTS_DIR / args.command), *args.tools)
+        return run(python, str(SCRIPTS_DIR / "docker_ops.py"), args.command, *args.tools)
     if args.command == "generate":
         if args.artifact in ("readme", "all"):
             status = run(python, str(SCRIPTS_DIR / "gen_readme.py"))

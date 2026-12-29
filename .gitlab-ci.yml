@@ -10,7 +10,7 @@ paris:
   script:
     - apk add --no-cache bash make
     - make -C tools/paris/docker docker_build
-    - make -C tools/paris/docker docker_test || true
+    - make -C tools/paris/docker docker_test
   rules:
     - changes:
         - tools/paris/**/*
@@ -22,7 +22,7 @@ valentine:
   script:
     - apk add --no-cache bash make
     - make -C tools/valentine/docker docker_build
-    - make -C tools/valentine/docker docker_test || true
+    - make -C tools/valentine/docker docker_test
   rules:
     - changes:
         - tools/valentine/**/*
@@ -34,7 +34,7 @@ pyjedai:
   script:
     - apk add --no-cache bash make
     - make -C tools/pyjedai/docker docker_build
-    - make -C tools/pyjedai/docker docker_test || true
+    - make -C tools/pyjedai/docker docker_test
   rules:
     - changes:
         - tools/pyjedai/**/*
@@ -46,7 +46,7 @@ corenlp:
   script:
     - apk add --no-cache bash make
     - make -C tools/corenlp/docker docker_build
-    - make -C tools/corenlp/docker docker_test || true
+    - make -C tools/corenlp/docker docker_test
   rules:
     - changes:
         - tools/corenlp/**/*

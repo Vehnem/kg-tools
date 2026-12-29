@@ -13,6 +13,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from catalog_util import docker_ci_errors  # noqa: E402
 from kgpipe_catalog import TEST_SCHEMA_PATH, iter_kgpipe_test_files, load_test_case  # noqa: E402
 
 SCHEMA_PATH = REPO_ROOT / "catalog" / "schema" / "tool.schema.json"
@@ -36,13 +37,7 @@ def validate_layout(tool_dir, manifest):
         )
 
     kinds = manifest.get("kind", [])
-    ci = manifest.get("ci", {})
-    if ci.get("docker_build"):
-        docker_dir = tool_dir / "docker"
-        if not docker_dir.is_dir():
-            errors.append("{}: ci.docker_build=true but docker/ missing".format(tool_dir))
-        elif not (docker_dir / "Makefile").is_file():
-            errors.append("{}: docker/Makefile missing".format(tool_dir))
+    errors.extend(docker_ci_errors(tool_dir, manifest))
 
     if "docker_cli" in kinds or "docker_api" in kinds:
         if not manifest.get("execution", {}).get("docker", {}).get("image"):

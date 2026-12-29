@@ -8,8 +8,11 @@ Thank you for contributing to the kg-tools catalog.
 2. Create `tools/<id>/tool.yaml` following the [JSON schema](catalog/schema/tool.schema.json).
 3. Add a `tools/<id>/README.md` with install/run examples.
 4. For Docker tools, put build context in `tools/<id>/docker/` with:
-   - `Dockerfile`
-   - `Makefile` with targets: `docker_build`, `docker_test`, `docker_help`
+   - `Dockerfile` with pinned versions
+   - `Makefile` with targets: `docker_build`, `docker_test`, `docker_help`;
+     build `$(IMAGE):$(TAG)` with `IMAGE ?= kgt/<id>` and `TAG ?= latest`
+   - `test/smoke_test.py` (or similar) that checks output content and a failure,
+     run by `docker_test`
 5. Validate locally:
 
 ```bash
@@ -19,10 +22,14 @@ python _scripts/manage.py generate readme
 python _scripts/manage.py generate pages
 ```
 
-6. If CI should build your image, set `ci.docker_build: true` in `tool.yaml` and run:
+6. If CI should build your image, set `ci.docker_build: true` in `tool.yaml`,
+   and `ci.docker_test: true` only if `docker_test` really tests it. A test that
+   cannot fail (`echo`, `|| true`) is rejected. Then run:
 
 ```bash
 python _scripts/manage.py generate ci
+python _scripts/manage.py build <id>
+python _scripts/manage.py test <id>
 ```
 
 ## `tool.yaml` guidelines
@@ -72,7 +79,8 @@ and the last collected report outcome.
 - [ ] `tool.yaml` passes `python _scripts/manage.py validate`
 - [ ] `README.md` updated for the tool (and `tools/README.md` / `docs/index.md` via `gen_readme.py` and `gen_pages.py`)
 - [ ] Upstream URL and license noted
-- [ ] `make -C tools/<id>/docker docker_build` succeeds (if docker tool)
+- [ ] `make -C tools/<id>/docker docker_build docker_test` succeeds (if docker tool)
+- [ ] `python _scripts/manage.py check` and `python -m pytest tests` pass
 - [ ] `kgpipe.task_refs` added when a KGpipe wrapper exists (documentation only)
 
 ## Catalog maintenance
