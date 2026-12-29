@@ -1,5 +1,88 @@
 {
-  "generated_at": null,
-  "pytest_exitstatus": null,
-  "cases": []
+  "schema_version": 2,
+  "generated_at": "2026-12-29T23:21:19Z",
+  "command": "python _scripts/manage.py kgpipe-test",
+  "pytest_exitstatus": 0,
+  "kgpipe": {
+    "version": "0.7.0",
+    "revision": "b646ea690b3f531763329f7be48da3cc7f7b1681",
+    "dirty": false
+  },
+  "cases": [
+    {
+      "id": "pyjedai/pipeline:test_execution_output_and_report",
+      "tool": "pyjedai",
+      "task": "kgtools_pyjedai_csv_matching",
+      "kind": "pipeline",
+      "path": "tests/kgpipe/test_external_pipeline.py",
+      "outcome": "passed",
+      "duration_s": 6.396,
+      "error_type": null,
+      "sources_sha256": "680a84da93926af7fed2572b3f193b3ec9aeaf8d0b68f90d798300e1f0d18c10",
+      "image": {
+        "ref": "kgt/pyjedai:dev",
+        "id": "sha256:5d4f904b215b4623a82d1e94824c10b6bb584bcef34791a3457bc374ed24a297"
+      }
+    },
+    {
+      "id": "pyjedai/pipeline:test_failed_tool_is_reported",
+      "tool": "pyjedai",
+      "task": "kgtools_pyjedai_csv_matching",
+      "kind": "pipeline",
+      "path": "tests/kgpipe/test_external_pipeline.py",
+      "outcome": "passed",
+      "duration_s": 2.363,
+      "error_type": null,
+      "sources_sha256": "680a84da93926af7fed2572b3f193b3ec9aeaf8d0b68f90d798300e1f0d18c10",
+      "image": {
+        "ref": "kgt/pyjedai:dev",
+        "id": "sha256:5d4f904b215b4623a82d1e94824c10b6bb584bcef34791a3457bc374ed24a297"
+      }
+    },
+    {
+      "id": "pyjedai/csv_matching",
+      "tool": "pyjedai",
+      "task": "kgtools_pyjedai_csv_matching",
+      "kind": "direct",
+      "path": "tools/pyjedai/kgpipe/tests/csv_matching.yaml",
+      "outcome": "passed",
+      "duration_s": 6.073,
+      "error_type": null,
+      "sources_sha256": "680a84da93926af7fed2572b3f193b3ec9aeaf8d0b68f90d798300e1f0d18c10",
+      "image": {
+        "ref": "kgt/pyjedai:dev",
+        "id": "sha256:5d4f904b215b4623a82d1e94824c10b6bb584bcef34791a3457bc374ed24a297"
+      }
+    },
+    {
+      "id": "pyjedai/csv_matching_invalid_input",
+      "tool": "pyjedai",
+      "task": "kgtools_pyjedai_csv_matching",
+      "kind": "direct",
+      "path": "tools/pyjedai/kgpipe/tests/csv_matching_invalid_input.yaml",
+      "outcome": "passed",
+      "duration_s": 1.68,
+      "error_type": null,
+      "sources_sha256": "680a84da93926af7fed2572b3f193b3ec9aeaf8d0b68f90d798300e1f0d18c10",
+      "image": {
+        "ref": "kgt/pyjedai:dev",
+        "id": "sha256:5d4f904b215b4623a82d1e94824c10b6bb584bcef34791a3457bc374ed24a297"
+      }
+    },
+    {
+      "id": "pyjedai/csv_matching_no_matches",
+      "tool": "pyjedai",
+      "task": "kgtools_pyjedai_csv_matching",
+      "kind": "direct",
+      "path": "tools/pyjedai/kgpipe/tests/csv_matching_no_matches.yaml",
+      "outcome": "passed",
+      "duration_s": 5.878,
+      "error_type": null,
+      "sources_sha256": "680a84da93926af7fed2572b3f193b3ec9aeaf8d0b68f90d798300e1f0d18c10",
+      "image": {
+        "ref": "kgt/pyjedai:dev",
+        "id": "sha256:5d4f904b215b4623a82d1e94824c10b6bb584bcef34791a3457bc374ed24a297"
+      }
+    }
+  ]
 }

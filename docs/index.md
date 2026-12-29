@@ -71,12 +71,12 @@ are not counted. The tool's maintenance status is in the table above.</p>
 
 <p>Results come from <code>python _scripts/manage.py kgpipe-test</code>, which is
 <strong>not</strong> run in CI. <em>Outdated</em> means the tool's wrapper or task
-files changed after the run. No results are recorded.</p>
+files changed after the run. Last report: 2026-12-29T23:21:19Z.</p>
 
 <div class="catalog-stats" aria-label="KGpipe task summary">
   <div class="catalog-stat"><strong>18</strong><span>tasks</span></div>
   <div class="catalog-stat"><strong>3</strong><span>defined here</span></div>
-  <div class="catalog-stat"><strong>0</strong><span>passed in KGpipe</span></div>
+  <div class="catalog-stat"><strong>1</strong><span>passed in KGpipe</span></div>
 </div>
 
 <label for="task-filter">Search tasks</label>
@@ -110,7 +110,7 @@ files changed after the run. No results are recorded.</p>
 <tr><td><code>paris_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>jedai_semantic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">here</a>, stub</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>jedai_syntactic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">here</a>, stub</td><td>untested</td><td>untested</td><td>—</td></tr>
-<tr><td><code>kgtools_pyjedai_csv_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">here</a></td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>kgtools_pyjedai_csv_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">here</a></td><td><span class="label label-green">passed 3/3</span></td><td><span class="label label-green">passed 2/2</span></td><td>2026-12-29<br>KGpipe b646ea690b3f<br><code>kgt/pyjedai:dev</code> 5d4f904b215b</td></tr>
 <tr><td><code>pyjedai_entity_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>pyjedai_entity_matching_v2</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>rebel_extraction</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/rebel/README.md">rebel</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
