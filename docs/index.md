@@ -72,12 +72,12 @@ are not counted. The tool's maintenance status is in the table above.</p>
 
 <p>Results come from <code>python _scripts/manage.py kgpipe-test</code>, which is
 <strong>not</strong> run in CI. <em>Outdated</em> means the tool's wrapper or task
-files changed after the run. Last report: 2026-12-29T23:21:19Z.</p>
+files changed after the run. Last report: 2026-12-29T23:26:01Z.</p>
 
 <div class="catalog-stats" aria-label="KGpipe task summary">
   <div class="catalog-stat"><strong>19</strong><span>tasks</span></div>
   <div class="catalog-stat"><strong>4</strong><span>defined here</span></div>
-  <div class="catalog-stat"><strong>1</strong><span>passed in KGpipe</span></div>
+  <div class="catalog-stat"><strong>2</strong><span>passed in KGpipe</span></div>
 </div>
 
 <label for="task-filter">Search tasks</label>
@@ -107,7 +107,7 @@ files changed after the run. Last report: 2026-12-29T23:21:19Z.</p>
 <tr><td><code>dbpedia_spotlight_ner_nel</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/dbpedia-spotlight/README.md">dbpedia-spotlight</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>falcon_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/falcon/README.md">falcon</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>falcon_ner_nel_rl</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/falcon/README.md">falcon</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
-<tr><td><code>kgtools_lexical_rdf_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/lexical-matcher/README.md">lexical-matcher</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/lexical-matcher/kgpipe">here</a></td><td>untested</td><td>untested</td><td>—</td></tr>
+<tr><td><code>kgtools_lexical_rdf_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/lexical-matcher/README.md">lexical-matcher</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/lexical-matcher/kgpipe">here</a></td><td><span class="label label-green">passed 5/5</span></td><td><span class="label label-green">passed 4/4</span></td><td>2026-12-29<br>KGpipe b646ea690b3f</td></tr>
 <tr><td><code>paris_entity_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>paris_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>KGpipe (reference)</td><td>untested</td><td>untested</td><td>—</td></tr>
 <tr><td><code>jedai_semantic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">here</a>, stub</td><td>untested</td><td>untested</td><td>—</td></tr>

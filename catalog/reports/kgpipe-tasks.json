@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T23:21:19Z",
+  "generated_at": "2026-12-29T23:26:01Z",
   "command": "python _scripts/manage.py kgpipe-test",
   "pytest_exitstatus": 0,
   "kgpipe": {
@@ -16,7 +16,7 @@
       "kind": "pipeline",
       "path": "tests/kgpipe/test_external_pipeline.py",
       "outcome": "passed",
-      "duration_s": 6.396,
+      "duration_s": 6.194,
       "error_type": null,
       "sources_sha256": "680a84da93926af7fed2572b3f193b3ec9aeaf8d0b68f90d798300e1f0d18c10",
       "image": {
@@ -31,7 +31,7 @@
       "kind": "pipeline",
       "path": "tests/kgpipe/test_external_pipeline.py",
       "outcome": "passed",
-      "duration_s": 2.363,
+      "duration_s": 2.139,
       "error_type": null,
       "sources_sha256": "680a84da93926af7fed2572b3f193b3ec9aeaf8d0b68f90d798300e1f0d18c10",
       "image": {
@@ -40,13 +40,121 @@
       }
     },
     {
+      "id": "lexical-matcher/pipeline:test_matching_and_fusion[080]",
+      "tool": "lexical-matcher",
+      "task": "kgtools_lexical_rdf_matching",
+      "kind": "pipeline",
+      "path": "tests/kgpipe/test_lexical_pipeline.py",
+      "outcome": "passed",
+      "duration_s": 0.596,
+      "error_type": null,
+      "sources_sha256": "50a9fb9a63f8bad126024e75bb2b5d26dbad92845b4742ff7a0dd018bca4567b",
+      "image": null
+    },
+    {
+      "id": "lexical-matcher/pipeline:test_matching_and_fusion[070]",
+      "tool": "lexical-matcher",
+      "task": "kgtools_lexical_rdf_matching",
+      "kind": "pipeline",
+      "path": "tests/kgpipe/test_lexical_pipeline.py",
+      "outcome": "passed",
+      "duration_s": 0.584,
+      "error_type": null,
+      "sources_sha256": "50a9fb9a63f8bad126024e75bb2b5d26dbad92845b4742ff7a0dd018bca4567b",
+      "image": null
+    },
+    {
+      "id": "lexical-matcher/pipeline:test_shuffled_input_gives_the_same_graph",
+      "tool": "lexical-matcher",
+      "task": "kgtools_lexical_rdf_matching",
+      "kind": "pipeline",
+      "path": "tests/kgpipe/test_lexical_pipeline.py",
+      "outcome": "passed",
+      "duration_s": 0.568,
+      "error_type": null,
+      "sources_sha256": "50a9fb9a63f8bad126024e75bb2b5d26dbad92845b4742ff7a0dd018bca4567b",
+      "image": null
+    },
+    {
+      "id": "lexical-matcher/pipeline:test_failed_matching_stops_the_pipeline",
+      "tool": "lexical-matcher",
+      "task": "kgtools_lexical_rdf_matching",
+      "kind": "pipeline",
+      "path": "tests/kgpipe/test_lexical_pipeline.py",
+      "outcome": "passed",
+      "duration_s": 0.552,
+      "error_type": null,
+      "sources_sha256": "50a9fb9a63f8bad126024e75bb2b5d26dbad92845b4742ff7a0dd018bca4567b",
+      "image": null
+    },
+    {
+      "id": "lexical-matcher/lexical_ambiguous",
+      "tool": "lexical-matcher",
+      "task": "kgtools_lexical_rdf_matching",
+      "kind": "direct",
+      "path": "tools/lexical-matcher/kgpipe/tests/lexical_ambiguous.yaml",
+      "outcome": "passed",
+      "duration_s": 0.073,
+      "error_type": null,
+      "sources_sha256": "50a9fb9a63f8bad126024e75bb2b5d26dbad92845b4742ff7a0dd018bca4567b",
+      "image": null
+    },
+    {
+      "id": "lexical-matcher/lexical_exact_and_approximate",
+      "tool": "lexical-matcher",
+      "task": "kgtools_lexical_rdf_matching",
+      "kind": "direct",
+      "path": "tools/lexical-matcher/kgpipe/tests/lexical_exact_and_approximate.yaml",
+      "outcome": "passed",
+      "duration_s": 0.002,
+      "error_type": null,
+      "sources_sha256": "50a9fb9a63f8bad126024e75bb2b5d26dbad92845b4742ff7a0dd018bca4567b",
+      "image": null
+    },
+    {
+      "id": "lexical-matcher/lexical_invalid_input",
+      "tool": "lexical-matcher",
+      "task": "kgtools_lexical_rdf_matching",
+      "kind": "direct",
+      "path": "tools/lexical-matcher/kgpipe/tests/lexical_invalid_input.yaml",
+      "outcome": "passed",
+      "duration_s": 0.001,
+      "error_type": null,
+      "sources_sha256": "50a9fb9a63f8bad126024e75bb2b5d26dbad92845b4742ff7a0dd018bca4567b",
+      "image": null
+    },
+    {
+      "id": "lexical-matcher/lexical_lower_threshold",
+      "tool": "lexical-matcher",
+      "task": "kgtools_lexical_rdf_matching",
+      "kind": "direct",
+      "path": "tools/lexical-matcher/kgpipe/tests/lexical_lower_threshold.yaml",
+      "outcome": "passed",
+      "duration_s": 0.002,
+      "error_type": null,
+      "sources_sha256": "50a9fb9a63f8bad126024e75bb2b5d26dbad92845b4742ff7a0dd018bca4567b",
+      "image": null
+    },
+    {
+      "id": "lexical-matcher/lexical_no_matches",
+      "tool": "lexical-matcher",
+      "task": "kgtools_lexical_rdf_matching",
+      "kind": "direct",
+      "path": "tools/lexical-matcher/kgpipe/tests/lexical_no_matches.yaml",
+      "outcome": "passed",
+      "duration_s": 0.002,
+      "error_type": null,
+      "sources_sha256": "50a9fb9a63f8bad126024e75bb2b5d26dbad92845b4742ff7a0dd018bca4567b",
+      "image": null
+    },
+    {
       "id": "pyjedai/csv_matching",
       "tool": "pyjedai",
       "task": "kgtools_pyjedai_csv_matching",
       "kind": "direct",
       "path": "tools/pyjedai/kgpipe/tests/csv_matching.yaml",
       "outcome": "passed",
-      "duration_s": 6.073,
+      "duration_s": 5.946,
       "error_type": null,
       "sources_sha256": "680a84da93926af7fed2572b3f193b3ec9aeaf8d0b68f90d798300e1f0d18c10",
       "image": {
@@ -61,7 +169,7 @@
       "kind": "direct",
       "path": "tools/pyjedai/kgpipe/tests/csv_matching_invalid_input.yaml",
       "outcome": "passed",
-      "duration_s": 1.68,
+      "duration_s": 1.606,
       "error_type": null,
       "sources_sha256": "680a84da93926af7fed2572b3f193b3ec9aeaf8d0b68f90d798300e1f0d18c10",
       "image": {
@@ -76,7 +184,7 @@
       "kind": "direct",
       "path": "tools/pyjedai/kgpipe/tests/csv_matching_no_matches.yaml",
       "outcome": "passed",
-      "duration_s": 5.878,
+      "duration_s": 5.643,
       "error_type": null,
       "sources_sha256": "680a84da93926af7fed2572b3f193b3ec9aeaf8d0b68f90d798300e1f0d18c10",
       "image": {
