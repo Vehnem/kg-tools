@@ -43,6 +43,11 @@ make -C tools/paris/docker docker_build docker_test TAG=dev
 | corenlp | base image digest (deprecated `adoptopenjdk`), CoreNLP 4.5.8 jar (sha256) | apt packages |
 | dbpedia-spotlight | upstream `spotlight-docker` commit for `nif-21.vm` | `maven:3.8.6-jdk-8` base, Spotlight 1.1 jar (no checksum), language model downloaded at run time (newest version) |
 
+Built and tested after pinning: pyjedai, paris and valentine. **Not** built:
+corenlp (the download host was unreachable; the jar checksum matches the jar in
+the existing image, and the commands above were verified on that image) and
+dbpedia-spotlight.
+
 The pyJedAI image uses the CPU build of torch. KGpipe gives containers no GPU,
 and the wrapper only computes TF-IDF similarities. For the CUDA build add
 `--build-arg TORCH_VERSION=2.8.0` to `docker build`.
@@ -67,6 +72,15 @@ but not the same image id, because file times differ.
 | Base | `python:3.9.25-trixie@sha256:da5aee29682d12a6649f51c8d6f15b87deb3e6c524b923c41d0cb3304d07c913` |
 | Packages | `requirements.lock` (pyjedai 0.3.6), `torch==2.8.0+cpu` |
 | NLTK stopwords | nltk_data `550b6625bcef1f2abff2ff770a5a0d272c9c6b2a`, sha256 `48c0e52d8b52546e827f53761fb30300c0ab94f70660d28bd65ba0a86270946b` |
+
+### Comparison with a released run
+
+The image above was run with `pyjedai_v2.sh` on the released stage-1 input of
+the large MovieKG `rdf_b` run. It produced 22,586 matches, the released number.
+Counted without direction, 5 pairs are only in the released output and 5 only in
+the new one; one further pair has `id_1` and `id_2` swapped. Pairs found by both
+have identical scores. The cause of the differences was not investigated. The
+other stages were not compared.
 
 ## Spotlight and the released MovieKG runs
 
