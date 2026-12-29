@@ -1,0 +1,20 @@
+# Docker images KGpipe asks for, and how kg-tools provides them.
+# Explained in docs/IMAGES.md; checked by `python _scripts/manage.py check`.
+#
+# status  verified      the KGpipe command ran successfully on the image
+#         unverified    names match, the command was not run
+#         incompatible  the image is missing or cannot run the command
+kgpipe:
+  repository: https://github.com/ScaDS/KGpipe
+  revision: b646ea690b3f531763329f7be48da3cc7f7b1681
+images:
+  - {requested: kgt/paris, tool: paris, status: verified, used_by: [paris_entity_matching]}
+  - {requested: kgt/valentine, tool: valentine, status: verified, used_by: [valentine_csv_matching, valentine_csv_matching_v2]}
+  - {requested: kgt/pyjedai, tool: pyjedai, status: verified, used_by: [pyjedai_entity_matching, pyjedai_entity_matching_v2]}
+  - {requested: kgt/corenlp, tool: corenlp, status: verified, used_by: [corenlp_openie_extraction]}
+  - {requested: kgtool/corenlp, tool: corenlp, status: verified, used_by: [corenlp_kbp_extraction]}
+  - {requested: local/spotlight, tool: dbpedia-spotlight, status: unverified, used_by: [docker-compose.yml]}
+  - {requested: kgt/agreementmaker, tool: agreementmaker, status: verified, used_by: [agreementmaker_ontology_matching]}
+  - {requested: kgt/pellet, tool: pellet, status: incompatible, used_by: [ReasoningMetric]}
+  - {requested: kgtool/limes, tool: limes, status: incompatible, used_by: [limes_rdf_matching]}
+  - {requested: kgtool/rebel, tool: rebel, status: incompatible, used_by: [rebel_extraction]}

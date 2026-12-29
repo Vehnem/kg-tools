@@ -19,6 +19,7 @@ services:
     entrypoint: [ "sleep", "infinity" ]
 
   falconinit:
+    image: kgt/falcon:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -56,6 +57,7 @@ services:
       fi
       "
   falconcli:
+    image: kgt/falcon:latest
     build:
       context: .
       dockerfile: Dockerfile

@@ -1,8 +1,9 @@
-FROM python:3.11.2
+FROM python:3.11.2@sha256:5329e75033c4446dc92d702cf8ebbeb63e549d9b83076a776f6753e10817fc3c
 
 WORKDIR /app
 
-RUN pip3 install valentine
+COPY requirements.lock .
+RUN pip3 install --no-cache-dir --timeout 120 -r requirements.lock && pip3 check
 
 COPY wrapper/valentine_example.py .
 COPY wrapper/valentine.sh .

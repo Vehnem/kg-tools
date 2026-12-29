@@ -49,7 +49,8 @@ per-tool summary is printed and the exit status is non-zero if any failed.
 The flags are independent: `ci.docker_build` without `ci.docker_test` is
 build-only and runs no test. `docker_test` without `docker_build` is
 unsupported, as is a Make target that cannot fail. `check` rejects both, and
-also a workflow that is out of date.
+also a workflow that is out of date or an image name that drifted (see
+[docs/IMAGES.md](../docs/IMAGES.md)).
 
 Verify a change to these scripts without Docker:
 

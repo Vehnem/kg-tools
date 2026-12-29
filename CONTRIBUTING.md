@@ -85,6 +85,7 @@ and the last collected report outcome.
 - [ ] `make -C tools/<id>/docker docker_build docker_test` succeeds (if docker tool)
 - [ ] `python _scripts/manage.py check` and `python -m pytest tests` pass
 - [ ] For a KGpipe task: the checks in [docs/EXTERNAL_TASKS.md](docs/EXTERNAL_TASKS.md) pass
+- [ ] For an image KGpipe asks for: `catalog/images.yaml` and `docs/IMAGES.md` updated
 - [ ] `kgpipe.task_refs` added when a KGpipe wrapper exists (documentation only)
 
 ## Catalog maintenance

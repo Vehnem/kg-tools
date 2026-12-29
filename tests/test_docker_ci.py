@@ -12,7 +12,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import docker_ops  # noqa: E402
 import gen_ci  # noqa: E402
-from catalog_util import docker_ci_errors, load_manifests  # noqa: E402
+from catalog_util import docker_ci_errors, image_name_errors, load_manifests  # noqa: E402
 
 
 def make_tool(tools, tool_id, build, test, makefile):
@@ -94,3 +94,26 @@ def test_workflow_matrix_and_check(tools, tmp_path):
     assert "|| true" not in text and "continue-on-error" not in text
     test_step = next(s for s in job["steps"] if s.get("name", "").startswith("Test "))
     assert test_step["if"] == "${{ matrix.test }}"
+
+
+def test_image_name_drift(tools):
+    build = "IMAGE ?= kgt/named\nTAG ?= latest\n\ndocker_build:\n\tdocker build -t $(IMAGE):$(TAG) .\n"
+    alias = "\ndocker_tag_legacy:\n\tdocker tag $(IMAGE):$(TAG) old/named:latest\n"
+    make_tool(tools, "named", True, False, build + alias)
+    (tools / "named" / "tool.yaml").write_text(yaml.safe_dump(
+        {"id": "named", "execution": {"docker": {"image": "kgt/named"}}}))
+    manifests = load_manifests(tools)
+
+    def errors(requested, document="kgt/named old/named other/named", status="verified"):
+        return image_name_errors(
+            manifests, [{"requested": requested, "tool": "named", "status": status}], document)
+
+    assert errors("kgt/named") == [] and errors("old/named") == []
+    assert "no Make target" in errors("other/named")[0]
+    assert errors("other/named", status="incompatible") == []
+    assert "does not mention" in errors("kgt/named", document="")[0]
+
+    (tools / "named" / "tool.yaml").write_text(yaml.safe_dump(
+        {"id": "named", "execution": {"docker": {"image": "kgt/renamed"}}}))
+    drift = image_name_errors(load_manifests(tools), [], "")
+    assert drift == ["named: tool.yaml names kgt/renamed but docker_build produces kgt/named"]

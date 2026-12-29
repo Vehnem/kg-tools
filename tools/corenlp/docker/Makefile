@@ -3,7 +3,7 @@ TAG ?= latest
 
 INSTALL_DIR := $(CURDIR)/bin
 
-.PHONY: download test clean docker_build docker_test docker_help
+.PHONY: download test clean docker_build docker_test docker_tag_legacy docker_help
 
 all: download test
 
@@ -34,3 +34,8 @@ docker_help:
 
 docker_test:
 	python3 test/smoke_test.py --image $(IMAGE):$(TAG)
+
+# KGpipe's corenlp_kbp_extraction asks for the old name. Replaces a local
+# kgtool/corenlp:latest, so it is not part of docker_build.
+docker_tag_legacy:
+	docker tag $(IMAGE):$(TAG) kgtool/corenlp:latest

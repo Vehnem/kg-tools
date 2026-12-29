@@ -13,7 +13,14 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from catalog_util import docker_ci_errors  # noqa: E402
+from catalog_util import (  # noqa: E402
+    IMAGES_DOC_PATH,
+    IMAGES_PATH,
+    docker_ci_errors,
+    image_name_errors,
+    load_manifests,
+    load_yaml,
+)
 from kgpipe_catalog import TEST_SCHEMA_PATH, iter_kgpipe_test_files, load_test_case  # noqa: E402
 
 SCHEMA_PATH = REPO_ROOT / "catalog" / "schema" / "tool.schema.json"
@@ -108,6 +115,11 @@ def main():
         errors.extend(validate_layout(path.parent, data))
 
     validate_kgpipe_tests(errors)
+    errors.extend(image_name_errors(
+        load_manifests(),
+        load_yaml(IMAGES_PATH)["images"],
+        IMAGES_DOC_PATH.read_text(encoding="utf-8"),
+    ))
 
     if errors:
         print("Catalog validation failed:", file=sys.stderr)
