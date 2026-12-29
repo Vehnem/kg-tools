@@ -1,5 +1,8 @@
 """KGpipe task definitions for wrapping pyJedAI entity matching.
 
+These two tasks describe a configuration space only: they are not implemented
+and raise NotImplementedError. The runnable task is in kgtools_pyjedai.py.
+
 JedAI is one Docker pipeline (two CSVs in, ER JSON out). Stages that do not
 change that contract — cleaning, blocking, block/comparison cleaning, clustering —
 are ConfigurationDefinition parameters. The matcher family *does* change the
@@ -347,11 +350,11 @@ jedai_semantic_matching_config = ConfigurationDefinition(
 
 
 def jedai_syntactic_matching(inputs: TaskInput, outputs: TaskOutput, config: ConfigurationProfile):
-    pass  # TODO: generate matcher yaml and run Docker wrapper
+    raise NotImplementedError("not implemented, use kgtools_pyjedai_csv_matching")
 
 
 def jedai_semantic_matching(inputs: TaskInput, outputs: TaskOutput, config: ConfigurationProfile):
-    pass  # TODO: generate matcher yaml and run Docker wrapper
+    raise NotImplementedError("not implemented, use kgtools_pyjedai_csv_matching")
 
 
 jedai_syntactic_matching_task = KgTask(

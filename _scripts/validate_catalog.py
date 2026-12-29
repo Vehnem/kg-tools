@@ -77,6 +77,8 @@ def validate_kgpipe_tests(errors):
             source = path.parent / relative
             if not source.is_file():
                 errors.append("{}: missing input '{}' file {}".format(path, slot, source))
+        if data.get("expect_error"):
+            continue
         for slot, relative in case["outputs"].items():
             expected = path.parent / relative
             if not expected.exists():

@@ -1,0 +1,8 @@
+{
+  "matches": [
+    {"id_1": "s1", "id_2": "t1", "score": 1.0, "id_type": "entity"},
+    {"id_1": "s2", "id_2": "t2", "score": 1.0, "id_type": "entity"}
+  ],
+  "blocks": [],
+  "clusters": []
+}

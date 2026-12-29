@@ -54,12 +54,15 @@ Prefer fixtures from [kg-testdata](https://github.com/Vehnem/kg-testdata). Docum
 
 ## KGpipe task tests
 
+To offer a runnable KGpipe task, follow
+[docs/EXTERNAL_TASKS.md](docs/EXTERNAL_TASKS.md).
+
 A pytest case is YAML at `tools/<id>/kgpipe/tests/<name>.yaml` with `task`,
 `inputs`, `outputs`, and optional `config` (the three objects a `KgTask`
 function receives). See
 [catalog/schema/kgpipe_task_test.schema.json](catalog/schema/kgpipe_task_test.schema.json)
 and the PyJedAI example
-`tools/pyjedai/kgpipe/tests/jedai_syntactic_matching.yaml`.
+`tools/pyjedai/kgpipe/tests/csv_matching.yaml`.
 
 These tests are **not** run in CI: they need Docker wrappers and can take a long
 time. Run them locally, commit `catalog/reports/kgpipe-tasks.json`, then
@@ -81,6 +84,7 @@ and the last collected report outcome.
 - [ ] Upstream URL and license noted
 - [ ] `make -C tools/<id>/docker docker_build docker_test` succeeds (if docker tool)
 - [ ] `python _scripts/manage.py check` and `python -m pytest tests` pass
+- [ ] For a KGpipe task: the checks in [docs/EXTERNAL_TASKS.md](docs/EXTERNAL_TASKS.md) pass
 - [ ] `kgpipe.task_refs` added when a KGpipe wrapper exists (documentation only)
 
 ## Catalog maintenance

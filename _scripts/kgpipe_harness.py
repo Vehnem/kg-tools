@@ -69,11 +69,23 @@ def profile_from_mapping(config_spec, values):
     )
 
 
+def _normalized(document):
+    """ER_JSON matches have no defined order; scores are compared to 6 digits."""
+    if isinstance(document, dict) and isinstance(document.get("matches"), list):
+        matches = [
+            dict(match, score=round(match["score"], 6)) if "score" in match else match
+            for match in document["matches"]
+        ]
+        matches.sort(key=lambda match: json.dumps(match, sort_keys=True))
+        return dict(document, matches=matches)
+    return document
+
+
 def _same_artifact(actual, expected):
     if expected.suffix.lower() == ".json" or actual.suffix.lower() == ".json":
         actual_data = json.loads(actual.read_text(encoding="utf-8"))
         expected_data = json.loads(expected.read_text(encoding="utf-8"))
-        if actual_data != expected_data:
+        if _normalized(actual_data) != _normalized(expected_data):
             raise AssertionError(
                 "JSON output mismatch for {}\n actual: {}\n expected: {}".format(
                     actual.name, actual_data, expected_data
@@ -118,15 +130,31 @@ def run_case(case, tmp_path):
         named_outputs[slot] = Data(actual, task.output_spec[slot])
         expected_by_slot[slot] = expected
 
-    if task.config_spec is not None:
-        profile = profile_from_mapping(task.config_spec, case.get("config") or {})
-        task.function(named_inputs, named_outputs, config=profile)
-    else:
-        if case.get("config"):
-            raise ValueError(
-                "Case provides config but task '{}' has no config_spec".format(task.name)
-            )
-        task.function(named_inputs, named_outputs)
+    def execute():
+        if task.config_spec is not None:
+            profile = profile_from_mapping(task.config_spec, case.get("config") or {})
+            task.function(named_inputs, named_outputs, config=profile)
+        else:
+            if case.get("config"):
+                raise ValueError(
+                    "Case provides config but task '{}' has no config_spec".format(task.name)
+                )
+            task.function(named_inputs, named_outputs)
+
+    if case.get("expect_error"):
+        try:
+            execute()
+        except Exception as exc:
+            if case["expect_error"] not in str(exc):
+                raise
+        else:
+            raise AssertionError("Task '{}' did not fail".format(task.name))
+        for data in named_outputs.values():
+            if data.path.exists():
+                raise AssertionError("Failed task left an output: {}".format(data.path))
+        return
+
+    execute()
 
     for slot, expected in expected_by_slot.items():
         actual = named_outputs[slot].path

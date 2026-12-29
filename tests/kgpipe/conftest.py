@@ -36,6 +36,8 @@ def pytest_runtest_logreport(report):
         case_id = nodeid[nodeid.rfind("[") + 1 : -1]
     parts = (case_id or "").split("/", 1)
     case = _CASES_BY_ID.get(case_id or "")
+    if case is None:
+        return  # only YAML task cases are collected into the report
     tool = case["tool"] if case else (parts[0] if len(parts) == 2 else "")
     task = case["task"] if case else (parts[1] if len(parts) == 2 else case_id or "")
     outcome = report.outcome
@@ -59,8 +61,8 @@ def pytest_sessionfinish(session, exitstatus):
     markexpr = (getattr(session.config.option, "markexpr", None) or "").strip()
     if markexpr == "not kgpipe":
         return
-    if not _RESULTS and "kgpipe" not in markexpr:
-        return
+    if not _RESULTS:
+        return  # keep the last report if no case ran
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

@@ -69,14 +69,14 @@ run in CI. Generate <code>catalog/reports/kgpipe-tasks.json</code> locally with
 Last report: never.</p>
 
 <div class="catalog-stats" aria-label="KGpipe task summary">
-  <div class="catalog-stat"><strong>17</strong><span>tasks</span></div>
+  <div class="catalog-stat"><strong>18</strong><span>tasks</span></div>
   <div class="catalog-stat"><strong>1</strong><span>with pytest</span></div>
 </div>
 
 <label for="task-filter">Search tasks</label>
 <input type="search" id="task-filter" placeholder="Filter tasks…" aria-controls="task-catalog" autocomplete="off" data-catalog-filter="task-catalog" data-catalog-visible="task-visible" data-catalog-empty="task-empty">
 
-<p id="task-shown"><span id="task-visible">17</span> shown</p>
+<p id="task-shown"><span id="task-visible">18</span> shown</p>
 <p id="task-empty" hidden>No tasks match.</p>
 
 <div class="catalog-table-wrap">
@@ -102,7 +102,8 @@ Last report: never.</p>
 <tr><td><code>paris_entity_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>ref</td><td>—</td><td>—</td></tr>
 <tr><td><code>paris_exchange</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/paris/README.md">paris</a></td><td>ref</td><td>—</td><td>—</td></tr>
 <tr><td><code>jedai_semantic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">local</a></td><td>—</td><td>—</td></tr>
-<tr><td><code>jedai_syntactic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">local</a></td><td>yes</td><td>—</td></tr>
+<tr><td><code>jedai_syntactic_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td><a href="https://github.com/vehnem/kg-tools/tree/main/tools/pyjedai/kgpipe">local</a></td><td>—</td><td>—</td></tr>
+<tr><td><code>kgtools_pyjedai_csv_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td>ref</td><td>yes</td><td>—</td></tr>
 <tr><td><code>pyjedai_entity_matching</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td>ref</td><td>—</td><td>—</td></tr>
 <tr><td><code>pyjedai_entity_matching_v2</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/pyjedai/README.md">pyjedai</a></td><td>ref</td><td>—</td><td>—</td></tr>
 <tr><td><code>rebel_extraction</code></td><td><a href="https://github.com/vehnem/kg-tools/blob/main/tools/rebel/README.md">rebel</a></td><td>ref</td><td>—</td><td>—</td></tr>
