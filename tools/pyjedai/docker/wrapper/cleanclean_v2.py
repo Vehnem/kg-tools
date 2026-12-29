@@ -1,121 +1,78 @@
+"""Match every table of one directory against every table of another one."""
+
 import argparse
 import json
 import os
 
-import data_cleaning
-import data_reading
-from blocking import token_blocking
-import block_purging
-import block_cleaning
-from comparison_cleaning import weighted_edge_pruning
-import entity_matching
+import matching
+
+
+def table_files(directory):
+    if not os.path.isdir(directory):
+        raise matching.InvalidInput("input is not a directory: {}".format(directory))
+    names = sorted(
+        name for name in os.listdir(directory)
+        if os.path.isfile(os.path.join(directory, name))
+    )
+    if not names:
+        raise matching.InvalidInput("no tables in input directory: {}".format(directory))
+    return names
 
 
 def main():
     parser = argparse.ArgumentParser(description='Entity Resolution with optional blocking attributes')
-    parser.add_argument('--file1', required=True, help='path to file1')
-    parser.add_argument('--file2', required=True, help='path to file2')
+    parser.add_argument('--file1', required=True, help='directory of source CSV tables')
+    parser.add_argument('--file2', required=True, help='directory of target CSV tables')
     parser.add_argument('--attr1', required=False, help='comma seperated list of attributes to block for Dataset 1')
-    parser.add_argument('--attr2', required=False, help='comma seperated list of attributes to block for Dataset 1')
+    parser.add_argument('--attr2', required=False, help='comma seperated list of attributes to block for Dataset 2')
     parser.add_argument('--output', required=True, help='output path for EM_JSON')
+    parser.add_argument('--oriented', action='store_true', help='always put the source entity into id_1')
+
+    parser.add_argument('--threshold', type=float, default=0.0,
+                        help='keep pairs with a similarity above this value')
 
     args = parser.parse_args()
 
-    os.makedirs(args.output+".tmp", exist_ok=True)
+    if os.path.isfile(args.output):
+        os.remove(args.output)
 
-    for left_file in os.listdir(args.file1):
-        for right_file  in os.listdir(args.file2):
+    left_files = table_files(args.file1)
+    right_files = table_files(args.file2)
+
+    pair_dir = args.output + ".tmp"
+    os.makedirs(pair_dir, exist_ok=True)
+
+    pair_files = []
+    pairs = []
+    for left_file in left_files:
+        for right_file in right_files:
             try:
-                match_csv(
+                matches, reason = matching.match_tables(
                     os.path.join(args.file1, left_file),
-                    os.path.join(args.file2, right_file), 
-                    args.attr1, 
-                    args.attr2, 
-                    os.path.join(args.output+".tmp", f"{left_file}_{right_file}.json"))
-            except Exception as e:
-                print(f"Error matching {left_file} and {right_file}: {e}")
-                with open(os.path.join(args.output+".tmp", f"{left_file}_{right_file}.json"), "w") as f:
-                    json.dump({"matches": [], "blocks": [], "clusters": []}, f, ensure_ascii=False, indent=4)
+                    os.path.join(args.file2, right_file),
+                    args.attr1, args.attr2, oriented=args.oriented, threshold=args.threshold)
+            except Exception:
+                print("Matching {} and {} failed".format(left_file, right_file), flush=True)
+                matching.report("pair_failed", left=left_file, right=right_file)
+                raise
+            pair_file = os.path.join(pair_dir, "{}_{}.json".format(left_file, right_file))
+            matching.write_er_json(pair_file, matches)
+            pair_files.append(pair_file)
+            pairs.append({"left": left_file, "right": right_file,
+                          "matches": len(matches), "empty_reason": reason})
 
+    # Best match per id_1 over all pairs written by this run.
     selected_matches = {}
-
-    for file in os.listdir(args.output+".tmp"):
-        with open(os.path.join(args.output+".tmp", file), "r") as f:
-            data = json.load(f)
-            matches = data["matches"]
-            for match in matches:
-                if match["id_1"] not in selected_matches:
+    for pair_file in pair_files:
+        with open(pair_file, "r", encoding="utf-8") as f:
+            for match in json.load(f)["matches"]:
+                best = selected_matches.get(match["id_1"])
+                if best is None or best["score"] < match["score"]:
                     selected_matches[match["id_1"]] = match
-                else:
-                    if selected_matches[match["id_1"]]["score"] < match["score"]:
-                        selected_matches[match["id_1"]] = match
 
-    doc = {"matches": list(selected_matches.values()), "blocks": [], "clusters": []}
+    matching.write_er_json(args.output, list(selected_matches.values()))
+    matching.report("ok", matches=len(selected_matches), pairs=pairs)
 
-    with open(args.output, "w") as f:
-        json.dump(doc, f, ensure_ascii=False, indent=4)
-
-def match_csv(file1, file2, attr1, attr2, output_file):
-    data = data_reading.read(file1, file2)
-
-    df1 = data.dataset_1
-    df2 = data.dataset_2
-    offset = len(df1)
-    id_col1 = data.id_column_name_1
-    id_col2 = data.id_column_name_2
-
-    data_cleaning.clean(data)
-
-    if not (attr1 and attr2):
-        attributes1 = []
-        attributes2 = []
-    else:
-        attributes1 = [attr.strip() for attr in attr1.split(',')]
-        attributes2 = [attr.strip() for attr in attr2.split(',')]
-
-    blocks = token_blocking.block(data, attributes1, attributes2)
-
-    #cleaned_blocks = block_purging.purge(blocks, data)
-    cleaned_blocks = blocks
-
-    filtered_blocks = block_cleaning.clean(cleaned_blocks, data)
-
-    candidate_pairs_blocks = weighted_edge_pruning.clean(filtered_blocks, data)
-
-    # Matching
-    pairs_graph = entity_matching.match(candidate_pairs_blocks, data)
-
-    print(pairs_graph)
-    # Clustering
-    #clusters = unique_mapping_clustering.cluster(pairs_graph, data)
-
-    results = []
-
-    for node1, node2, data_dict in pairs_graph.edges(data=True):
-        if node1 < offset:
-            val1 = df1.iloc[node1][id_col1]
-        else:
-            val1 = df2.iloc[node1 - offset][id_col2]
-
-        if node2 < offset:
-            val2 = df1.iloc[node2][id_col1]
-        else:
-            val2 = df2.iloc[node2 - offset][id_col2]
-
-        entry = {
-            "id_1": val1,
-            "id_2": val2,
-            "score": float(data_dict.get('weight', 1.0)),
-            "id_type": "entity"
-        }
-        results.append(entry)
-
-    json_output = {"matches": results, "blocks": [], "clusters": []}
-
-    with open(output_file, 'w', encoding='utf-8') as json_file:
-        json.dump(json_output, json_file, ensure_ascii=False, indent=4)
-
-    print(f"Saved EM_JSON to: {output_file}")
 
 if __name__ == '__main__':
-    main()
+    matching.run(main)
