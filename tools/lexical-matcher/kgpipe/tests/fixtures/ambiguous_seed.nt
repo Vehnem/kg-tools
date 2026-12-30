@@ -1,0 +1,4 @@
+<http://kg.org/resource/smith_b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://kg.org/ontology/Person> .
+<http://kg.org/resource/smith_b> <http://www.w3.org/2000/01/rdf-schema#label> "John Smith" .
+<http://kg.org/resource/smith_a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://kg.org/ontology/Person> .
+<http://kg.org/resource/smith_a> <http://www.w3.org/2000/01/rdf-schema#label> "john smith" .

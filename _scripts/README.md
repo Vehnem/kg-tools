@@ -69,6 +69,7 @@ python _scripts/manage.py check
 | `validate_catalog.py` | Validate manifests against `catalog/schema/tool.schema.json` and check their directory layout |
 | `catalog_util.py` | Shared manifest loading and wrapper/KGpipe helpers used by the generators |
 | `kgpipe_catalog.py` | Discover KGpipe tasks, pytest cases, and collected reports |
+| `kgpipe_environment.py` | Record the KGpipe commit and images of a test run |
 | `kgpipe_harness.py` | Execute one task case with input/output maps and optional config |
 | `gen_readme.py` | Generate the catalog listings in `tools/README.md`; `--check` only compares them |
 | `gen_pages.py` | Generate the searchable GitHub Pages table in `docs/index.md`; `--check` only compares it |
@@ -120,7 +121,9 @@ python _scripts/manage.py kgpipe-test
 python _scripts/manage.py generate pages
 ```
 
-That writes `catalog/reports/kgpipe-tasks.json` for the Pages task table.
+That writes `catalog/reports/kgpipe-tasks.json` for the Pages task table. What
+counts as a result is described in
+[docs/EXTERNAL_TASKS.md](../docs/EXTERNAL_TASKS.md#recorded-evidence).
 
 ## Adding a maintenance command
 

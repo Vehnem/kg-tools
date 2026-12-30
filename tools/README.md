@@ -39,6 +39,7 @@ Matching, blocking, clustering, and deduplication
 - **[DeepMatcher](deepmatcher/README.md)** — Deep learning entity matching (documentation stub). *(experimental)*
 - **[FLORA](flora/README.md)** — Ontology matching with FLORA. *(experimental)* · wrapper
 - **[JedAI](jedai/README.md)** — Legacy JedAI scripts; prefer pyjedai. *(deprecated)*
+- **[Lexical matcher](lexical-matcher/README.md)** — CPU-only baseline that matches RDF entities by label similarity. *(experimental)* · kgpipe ([defined here](lexical-matcher/kgpipe/))
 - **[Magellan](magellan/README.md)** — Data integration and matching toolkit. *(experimental)*
 - **[PARIS](paris/README.md)** — Ontology and schema alignment via probabilistic matching. *(maintained)* · wrapper · kgpipe: `paris_entity_matching`, `paris_exchange`
 - **[PyJedAI](pyjedai/README.md)** — Entity resolution toolkit (Python JedAI). *(maintained)* · wrapper · kgpipe: `pyjedai_entity_matching`, `pyjedai_entity_matching_v2` ([defined here](pyjedai/kgpipe/))

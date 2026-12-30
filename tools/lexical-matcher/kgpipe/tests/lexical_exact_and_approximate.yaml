@@ -1,0 +1,7 @@
+task: kgtools_lexical_rdf_matching
+description: Exact and approximate labels at the default threshold
+inputs:
+  source: ../example/source.nt
+  kg: ../example/seed.nt
+outputs:
+  output: fixtures/matches_080.json

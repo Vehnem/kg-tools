@@ -46,7 +46,28 @@ Add a pipeline catalog (`kgpipe/pipeline/pipeline.yaml`) and a test as in
 [`tests/kgpipe/test_external_pipeline.py`](../tests/kgpipe/test_external_pipeline.py)
 to check planning, execution, the output and the execution report.
 
-## Repeat the checks from a clean checkout
+## Recorded evidence
+
+`python _scripts/manage.py kgpipe-test` writes
+[`catalog/reports/kgpipe-tasks.json`](../catalog/reports/kgpipe-tasks.json): the
+outcome of each case, the KGpipe commit, the image id and a hash of the tool's
+`docker/` and `kgpipe/` files. The catalog page shows a result as *outdated* when
+that hash no longer matches.
+
+- A YAML case counts as a **direct task test**.
+- A pytest test counts as a **KGpipe run** if it is marked
+  `@pytest.mark.kgpipe_evidence(tool="<id>", task="<task>")`. Mark only tests
+  that execute a pipeline, not ones that only plan it.
+- A task defined here must read its image from `KGTOOLS_<ID>_IMAGE` (`-` becomes
+  `_`) and default to the image in `tool.yaml`, so that the recorded image is the
+  one that ran.
+
+To record a result: build the image, run the command above, then
+`python _scripts/manage.py generate pages`, and commit both files. Run all cases
+together, because each run replaces the report. A run with everything skipped
+keeps the old report.
+
+
 
 Tested with KGpipe `b646ea690b3f531763329f7be48da3cc7f7b1681`, Python 3.12.
 Needs Docker and [uv](https://docs.astral.sh/uv/). From a directory that will
@@ -81,4 +102,5 @@ kgpipe exec tools/pyjedai/kgpipe/pipeline/pipeline.yaml pyjedai_csv_match \
 Expected: `matches.json` pairs `s1`–`t1` and `s2`–`t2`, and
 `/tmp/pyjedai-example/runs/*/report.json` has status `success`.
 
-`kgpipe-test` rewrites `catalog/reports/kgpipe-tasks.json`.
+`kgpipe-test` rewrites `catalog/reports/kgpipe-tasks.json`, see
+[Recorded evidence](#recorded-evidence).

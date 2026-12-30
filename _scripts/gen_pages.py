@@ -20,7 +20,13 @@ from catalog_util import (  # noqa: E402
     load_manifests,
     require_featured_ids,
 )
-from kgpipe_catalog import collect_kgpipe_tasks, load_task_report  # noqa: E402
+from kgpipe_catalog import (  # noqa: E402
+    EVIDENCE_KINDS,
+    collect_kgpipe_tasks,
+    evidence,
+    load_task_report,
+    source_hash,
+)
 
 PAGES_PATH = SCRIPTS_DIR.parent / "docs" / "index.md"
 
@@ -190,72 +196,107 @@ def table_row(manifest, featured_ids):
     )
 
 
-def task_report_status(task_name, report):
-    cases = [case for case in report.get("cases") or [] if case.get("task") == task_name]
-    if not cases:
-        return None
-    outcomes = {case.get("outcome") for case in cases}
-    if "failed" in outcomes or "error" in outcomes:
-        return "failed"
-    if outcomes <= {"skipped"}:
-        return "skipped"
-    if "passed" in outcomes:
-        return "passed"
-    return cases[-1].get("outcome")
+STATUS_CSS = {
+    "passed": "label-green",
+    "failed": "label-red",
+    "partial": "label-yellow",
+    "skipped": "label-yellow",
+}
 
 
-def report_status_cell(status):
-    if not status:
+def evidence_cell(found):
+    status = found["status"]
+    if status == "untested":
+        return "untested"
+    text = "{} {}/{}".format(status, found["passed"], found["total"])
+    css = STATUS_CSS[status]
+    if found["outdated"]:
+        text += ", outdated"
+        css = "label-yellow" if status != "failed" else css
+    return '<span class="label {}">{}</span>'.format(css, html.escape(text))
+
+
+def tested_with_cell(results, report):
+    """Date, KGpipe revision and images behind the results of one task."""
+    if not results:
         return "—"
-    css = {
-        "passed": "label-green",
-        "failed": "label-red",
-        "skipped": "label-yellow",
-        "error": "label-red",
-    }.get(status, "label")
-    return '<span class="label {}">{}</span>'.format(css, html.escape(status))
-
-
-def task_table_row(row, report):
-    task = html.escape(row["task"])
-    tool_id = row["tool"]
-    tool_href = html.escape(tool_readme_url(tool_id), quote=True)
-    tool = '<a href="{}">{}</a>'.format(tool_href, html.escape(tool_id))
-    source = (
-        '<a href="{}">local</a>'.format(html.escape(local_kgpipe_url(tool_id), quote=True))
-        if row["local"]
-        else "ref"
+    kgpipe = report.get("kgpipe") or {}
+    revision = kgpipe.get("revision")
+    revision = revision[:12] if revision else "revision not recorded"
+    if kgpipe.get("dirty"):
+        revision += " (modified)"
+    parts = [
+        html.escape((report.get("generated_at") or "date not recorded")[:10]),
+        "KGpipe " + html.escape(revision),
+    ]
+    images = set()
+    for case in results:
+        image = case.get("image") or {}
+        if image.get("ref"):
+            image_id = (image.get("id") or "").replace("sha256:", "")[:12]
+            images.add((image["ref"], image_id or "id not recorded"))
+    parts.extend(
+        "<code>{}</code> {}".format(html.escape(ref), html.escape(image_id))
+        for ref, image_id in sorted(images)
     )
-    has_test = "yes" if row["tests"] else "—"
-    status = report_status_cell(task_report_status(row["task"], report))
-    return (
-        "<tr>"
-        "<td><code>{task}</code></td>"
-        "<td>{tool}</td>"
-        "<td>{source}</td>"
-        "<td>{has_test}</td>"
-        "<td>{status}</td>"
-        "</tr>"
-    ).format(task=task, tool=tool, source=source, has_test=has_test, status=status)
+    return "<br>".join(parts)
 
 
-def render_task_catalog(manifests):
-    rows = collect_kgpipe_tasks(manifests)
-    report = load_task_report()
-    tested = sum(1 for row in rows if row["tests"])
-    generated = report.get("generated_at") or "never"
-    body = "\n".join(task_table_row(row, report) for row in rows)
+def defined_cell(row):
+    if not row["local"]:
+        return "KGpipe (reference)"
+    link = '<a href="{}">here</a>'.format(html.escape(local_kgpipe_url(row["tool"]), quote=True))
+    return link + ", stub" if row["stub"] else link
+
+
+def task_table_row(row, report, current_hash=None):
+    tool_id = row["tool"]
+    found = [evidence(row, kind, report, current_hash) for kind in EVIDENCE_KINDS]
+    cells = [
+        "<code>{}</code>".format(html.escape(row["task"])),
+        '<a href="{}">{}</a>'.format(
+            html.escape(tool_readme_url(tool_id), quote=True), html.escape(tool_id)
+        ),
+        defined_cell(row),
+    ]
+    cells.extend(evidence_cell(item) for item in found)
+    cells.append(tested_with_cell([case for item in found for case in item["results"]], report))
+    return "<tr>" + "".join("<td>{}</td>".format(cell) for cell in cells) + "</tr>"
+
+
+def report_summary(report):
+    if report.get("unreadable"):
+        return "The report file could not be read, so no result is shown."
+    if not report.get("cases"):
+        return "No results are recorded."
+    return "Last report: {}.".format(html.escape(str(report.get("generated_at") or "undated")))
+
+
+def render_task_catalog(rows, report, hashes):
+    body = "\n".join(task_table_row(row, report, hashes.get(row["tool"])) for row in rows)
+    local = sum(1 for row in rows if row["local"])
+    verified = sum(
+        1 for row in rows
+        if evidence(row, "pipeline", report, hashes.get(row["tool"]))["status"] == "passed"
+        and not evidence(row, "pipeline", report, hashes.get(row["tool"]))["outdated"]
+    )
     return """
 <h2 id="kgpipe-tasks">KGpipe tasks</h2>
 
-<p>Pytest cases live under <code>tools/&lt;id&gt;/kgpipe/tests/</code> and are <strong>not</strong>
-run in CI. Generate <code>catalog/reports/kgpipe-tasks.json</code> locally with
-<code>python _scripts/manage.py kgpipe-test</code>, then regenerate this page.
-Last report: {generated}.</p>
+<p>Only recorded test runs count as evidence. A listed task, a matching image
+name or a successful build does not. <strong>Direct task test</strong> calls the
+task function on small files. <strong>KGpipe run</strong> executes a pipeline
+with <code>kgpipe exec</code> and checks its execution report. Docker smoke tests
+are not counted. The tool's maintenance status is in the table above.</p>
+
+<p>Results come from <code>python _scripts/manage.py kgpipe-test</code>, which is
+<strong>not</strong> run in CI. <em>Outdated</em> means the tool's wrapper or task
+files changed after the run. {summary}</p>
 
 <div class="catalog-stats" aria-label="KGpipe task summary">
   <div class="catalog-stat"><strong>{total}</strong><span>tasks</span></div>
-  <div class="catalog-stat"><strong>{tested}</strong><span>with pytest</span></div>
+  <div class="catalog-stat"><strong>{local}</strong><span>defined here</span></div>
+  <div class="catalog-stat"><strong>{verified}</strong><span>passed in KGpipe</span></div>
 </div>
 
 <label for="task-filter">Search tasks</label>
@@ -271,8 +312,9 @@ Last report: {generated}.</p>
 <th>Task</th>
 <th>Tool</th>
 <th>Defined</th>
-<th>Pytest</th>
-<th>Report</th>
+<th>Direct task test</th>
+<th>KGpipe run</th>
+<th>Tested with</th>
 </tr>
 </thead>
 <tbody>
@@ -281,9 +323,10 @@ Last report: {generated}.</p>
 </table>
 </div>
 """.format(
-        generated=html.escape(str(generated)),
+        summary=report_summary(report),
         total=len(rows),
-        tested=tested,
+        local=local,
+        verified=verified,
         body=body,
     )
 
@@ -297,12 +340,13 @@ def render_page(manifests):
         table_row(manifest, featured_set)
         for manifest in sorted(manifests, key=lambda item: item["name"].lower())
     ]
+    hashes = {manifest["id"]: source_hash(manifest["_path"]) for manifest in manifests}
     return (
         render_header(stats)
         + "\n".join(rows)
         + "\n"
         + TOOL_TABLE_CLOSE
-        + render_task_catalog(manifests)
+        + render_task_catalog(collect_kgpipe_tasks(manifests), load_task_report(), hashes)
         + PAGE_SCRIPT
     )
 

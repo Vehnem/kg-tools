@@ -1,0 +1,43 @@
+# Lexical matching followed by KGpipe's first-value fusion, at two thresholds.
+# From the repository root, with a KGpipe environment (docs/EXTERNAL_TASKS.md):
+#   kgpipe exec tools/lexical-matcher/kgpipe/pipeline/pipeline.yaml fuse_at_080 \
+#     --module-path tools/lexical-matcher/kgpipe/kgtools_lexical.py \
+#     --package kgpipe_tasks.entity_resolution.fusion.preference \
+#     --data-dir /tmp/lexical-080 --result /tmp/lexical-080/result.nt
+#
+# Fusion has its own cutoff (default: keep scores above 0.5). It is set to 0
+# here, so that the matcher's threshold alone decides.
+schema: kgpipe.pipeline/v1
+
+defaults:
+  source: ../example/source.nt
+  seed: ../example/seed.nt
+  ontology: ../example/ontology.ttl
+
+fuse_at_080:
+    description: "Match at threshold 0.8, then fuse"
+    connect: auto
+    inputs:
+        source: {role: source, format: nt}
+        seed: {role: seed, format: nt}
+    output:
+        result: {role: result, format: nt}
+    tasks:
+        - task: kgtools_lexical_rdf_matching
+          parameters: {similarity_threshold: 0.8}
+        - task: fusion_first_value
+          parameters: {entity_matching_threshold: 0.0}
+
+fuse_at_070:
+    description: "Match at threshold 0.7, then fuse"
+    connect: auto
+    inputs:
+        source: {role: source, format: nt}
+        seed: {role: seed, format: nt}
+    output:
+        result: {role: result, format: nt}
+    tasks:
+        - task: kgtools_lexical_rdf_matching
+          parameters: {similarity_threshold: 0.7}
+        - task: fusion_first_value
+          parameters: {entity_matching_threshold: 0.0}

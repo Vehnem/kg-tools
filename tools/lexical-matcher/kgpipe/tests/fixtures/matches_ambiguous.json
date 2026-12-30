@@ -1,0 +1,12 @@
+{
+  "matches": [
+    {
+      "id_1": "http://example.org/person/smith",
+      "id_2": "http://kg.org/resource/smith_a",
+      "score": 1.0,
+      "id_type": "entity"
+    }
+  ],
+  "blocks": [],
+  "clusters": []
+}

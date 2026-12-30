@@ -65,17 +65,19 @@ and the PyJedAI example
 `tools/pyjedai/kgpipe/tests/csv_matching.yaml`.
 
 These tests are **not** run in CI: they need Docker wrappers and can take a long
-time. Run them locally, commit `catalog/reports/kgpipe-tasks.json`, then
-regenerate Pages:
+time. Run them locally, then regenerate Pages and commit both
+`catalog/reports/kgpipe-tasks.json` and `docs/index.md`:
 
 ```bash
-pip install pytest
+pip install -r _scripts/requirements-kgpipe-test.txt
 python _scripts/manage.py kgpipe-test
 python _scripts/manage.py generate pages
 ```
 
-The Pages catalog has a second table that marks which tasks have a pytest case
-and the last collected report outcome.
+The Pages catalog has a second table with the recorded result of each task.
+Changing a tool's `docker/` or `kgpipe/` files marks its results as outdated, so
+regenerate Pages after such a change, or `check` fails. See
+[Recorded evidence](docs/EXTERNAL_TASKS.md#recorded-evidence).
 
 ## Pull request checklist
 
