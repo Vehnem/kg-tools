@@ -1,3 +1,6 @@
+IMAGE ?= kgt/valentine
+TAG ?= latest
+
 INSTALL_DIR := $(CURDIR)/bin
 KG_TESTDATA ?= $(HOME)/kg-testdata
 VAL_DIR := $(KG_TESTDATA)/_snippets/valentine/
@@ -21,10 +24,10 @@ clean:
 	rm -rf $(INSTALL_DIR) $(VENV_DIR)
 
 docker_build:
-	docker build -t kgt/valentine .
+	docker build -t $(IMAGE):$(TAG) .
 
 docker_test:
-	echo "Not implemented yet"
+	python3 test/smoke_test.py --image $(IMAGE):$(TAG)
 
 docker_help:
 	echo "Example usage of Valentine Docker"

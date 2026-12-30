@@ -8,20 +8,31 @@ on:
 
 jobs:
   docker:
+    name: ${{ matrix.tool }} (${{ matrix.test && 'build and test' || 'build only' }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        tool: ["agreementmaker", "corenlp", "dbpedia-spotlight", "falcon", "flora", "paris", "pyjedai", "stanford-openie", "valentine"]
+        include:
+          - {tool: "agreementmaker", test: false}
+          - {tool: "corenlp", test: true}
+          - {tool: "dbpedia-spotlight", test: false}
+          - {tool: "falcon", test: false}
+          - {tool: "flora", test: false}
+          - {tool: "paris", test: true}
+          - {tool: "pyjedai", test: true}
+          - {tool: "stanford-openie", test: false}
+          - {tool: "valentine", test: true}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build and test ${{ matrix.tool }}
-        run: |
-          TOOL_DIR="tools/${{ matrix.tool }}/docker"
-          if [ ! -d "$TOOL_DIR" ]; then
-            echo "Missing $TOOL_DIR"
-            exit 1
-          fi
-          make -C "$TOOL_DIR" docker_build
-          make -C "$TOOL_DIR" docker_test || true
+      - name: Build ${{ matrix.tool }}
+        run: make -C "tools/${{ matrix.tool }}/docker" docker_build
+
+      - name: Test ${{ matrix.tool }}
+        if: ${{ matrix.test }}
+        run: make -C "tools/${{ matrix.tool }}/docker" docker_test
+
+      - name: No test declared
+        if: ${{ !matrix.test }}
+        run: echo "::notice::${{ matrix.tool }} is build-only (ci.docker_test is false), nothing was tested."

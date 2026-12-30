@@ -42,7 +42,24 @@ python _scripts/manage.py kgpipe-test
 `build` and `test` invoke the corresponding Make target below each selected
 tool's `docker/` directory. They require Docker and Make and can take
 considerably longer than `check`. Passing explicit tool ids runs those tools
-regardless of their CI flags.
+regardless of their CI flags. Every selected tool runs even if another fails; a
+per-tool summary is printed and the exit status is non-zero if any failed.
+`TAG=dev python _scripts/manage.py build pyjedai` leaves `latest` untouched.
+
+The flags are independent: `ci.docker_build` without `ci.docker_test` is
+build-only and runs no test. `docker_test` without `docker_build` is
+unsupported, as is a Make target that cannot fail. `check` rejects both, and
+also a workflow that is out of date or an image name that drifted (see
+[docs/IMAGES.md](../docs/IMAGES.md)).
+
+Verify a change to these scripts without Docker:
+
+```bash
+pip install -r _scripts/requirements.txt pytest
+python -m pytest tests
+python _scripts/manage.py generate ci
+python _scripts/manage.py check
+```
 
 ## Script reference
 
@@ -56,8 +73,8 @@ regardless of their CI flags.
 | `gen_readme.py` | Generate the catalog listings in `tools/README.md`; `--check` only compares them |
 | `gen_pages.py` | Generate the searchable GitHub Pages table in `docs/index.md`; `--check` only compares it |
 | `gen_ci.py` | Generate `.github/workflows/docker-matrix.yml` from manifest CI flags |
-| `build` | Build selected Docker tools, or every tool with `ci.docker_build: true` |
-| `test` | Test selected Docker tools, or every tool with `ci.docker_test: true` |
+| `docker_ops.py` | Run `docker_build` / `docker_test` per tool and summarize the results |
+| `build`, `test` | Shortcuts for `docker_ops.py build` and `docker_ops.py test` |
 | `migrate_repo.py` | One-time repository migration retained for history; not part of normal maintenance |
 | `_data-util/` | Standalone RDF/CSV conversion utilities with their own README |
 | `_tool-wrapper/` | Experimental HTTP tool wrapper with its own README |

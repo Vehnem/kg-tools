@@ -32,6 +32,11 @@
       },
       "description": "Slot name to expected output file path (relative to this YAML file). The harness writes actual outputs to a temp dir and compares when the expected file exists."
     },
+    "expect_error": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Failure case: the task must raise an error containing this text and write no output. The output paths are not compared."
+    },
     "config": {
       "type": "object",
       "description": "Optional ConfigurationProfile values keyed by Parameter.name",

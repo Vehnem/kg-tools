@@ -1,3 +1,6 @@
+IMAGE ?= kgt/paris
+TAG ?= latest
+
 INSTALL_DIR := $(CURDIR)/bin
 OUTPUT_DIR := $(CURDIR)/target
 KG_TESTDATA ?= $(HOME)/papers/kg-testdata
@@ -25,10 +28,10 @@ clean:
 	rm -rf $(INSTALL_DIR) $(OUTPUT_DIR)
 
 docker_build:
-	docker build -t kgt/paris .
+	docker build -t $(IMAGE):$(TAG) .
 
 docker_test:
-	echo "Not implemented yet"
+	python3 test/smoke_test.py --image $(IMAGE):$(TAG)
 
 docker_help:
 	echo "Example usage of Paris Docker"

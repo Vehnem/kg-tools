@@ -39,6 +39,7 @@ def load_test_case(path):
         "inputs": dict(data.get("inputs") or {}),
         "outputs": dict(data.get("outputs") or {}),
         "config": dict(data.get("config") or {}),
+        "expect_error": data.get("expect_error"),
         "raw": data,
     }
 

@@ -1,8 +1,10 @@
 #!/bin/bash
-# bash pyjedai.sh path/to/infile1 path/to/infile2 path/to/outputfile
+# bash pyjedai_v2.sh path/to/source path/to/target path/to/output.json
+set -euo pipefail
 
-IN1=$1
-IN2=$2
-OUT=$3
+if [ "$#" -ne 3 ]; then
+  echo "usage: bash pyjedai_v2.sh <source> <target> <output.json>" >&2
+  exit 2
+fi
 
-echo $OUT | python cleanclean_v2.py --file1 $IN1 --file2 $IN2 --output $OUT
+exec python cleanclean_v2.py --file1 "$1" --file2 "$2" --output "$3"

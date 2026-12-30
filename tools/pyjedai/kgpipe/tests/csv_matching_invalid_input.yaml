@@ -1,0 +1,8 @@
+task: kgtools_pyjedai_csv_matching
+description: A malformed table fails the task and writes no output.
+inputs:
+  source: fixtures/malformed.csv
+  target: fixtures/target.csv
+outputs:
+  output: fixtures/matches.json
+expect_error: pyJedAI rejected the input

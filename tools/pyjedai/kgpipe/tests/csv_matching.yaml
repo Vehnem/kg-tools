@@ -1,0 +1,9 @@
+task: kgtools_pyjedai_csv_matching
+description: Two known matches and one source entity without a counterpart.
+inputs:
+  source: fixtures/source.csv
+  target: fixtures/target.csv
+outputs:
+  output: fixtures/matches.json
+config:
+  similarity_threshold: 0.5

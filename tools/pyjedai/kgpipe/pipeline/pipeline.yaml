@@ -1,0 +1,24 @@
+# The external task in a one-step pipeline. From the repository root, with a
+# KGpipe environment (see docs/EXTERNAL_TASKS.md):
+#   kgpipe exec tools/pyjedai/kgpipe/pipeline/pipeline.yaml pyjedai_csv_match \
+#     --module-path tools/pyjedai/kgpipe/kgtools_pyjedai.py \
+#     --data-dir /tmp/pyjedai-example --result /tmp/pyjedai-example/matches.json
+schema: kgpipe.pipeline/v1
+
+pyjedai_csv_match:
+    description: "Match two CSV tables with the external pyJedAI task"
+    connect: explicit
+    inputs:
+        source: {role: source, format: csv}
+        seed: {role: seed, format: csv}
+    output:
+        result: {role: result, format: er.json}
+    defaults:
+        source: ../tests/fixtures/source.csv
+        seed: ../tests/fixtures/target.csv
+    tasks:
+        - id: match
+          task: kgtools_pyjedai_csv_matching
+          parameters: {similarity_threshold: 0.5}
+          inputs: {source: $source, target: $seed}
+          outputs: {output: $result}

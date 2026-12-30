@@ -8,6 +8,7 @@ on:
       - 'tools/**'
       - 'catalog/**'
       - 'docs/**'
+      - 'tests/**'
       - '_scripts/**'
       - '.github/workflows/validate.yml'
 
@@ -22,7 +23,10 @@ jobs:
           python-version: '3.12'
 
       - name: Install script dependencies
-        run: pip install -r _scripts/requirements.txt
+        run: pip install -r _scripts/requirements.txt pytest
 
       - name: Validate tool.yaml manifests
         run: python _scripts/manage.py check
+
+      - name: Test the maintenance scripts
+        run: python -m pytest -q tests

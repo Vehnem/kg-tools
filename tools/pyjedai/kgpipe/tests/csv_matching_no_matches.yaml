@@ -1,0 +1,7 @@
+task: kgtools_pyjedai_csv_matching
+description: Valid tables without shared tokens give an empty result, not an error.
+inputs:
+  source: fixtures/source.csv
+  target: fixtures/unrelated.csv
+outputs:
+  output: fixtures/no_matches.json

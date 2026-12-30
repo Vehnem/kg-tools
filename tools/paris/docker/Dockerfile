@@ -1,4 +1,4 @@
-FROM alpine:3.7
+FROM alpine:3.7@sha256:8421d9a84432575381bfabd248f1eb56f3aa21d9d7cd2511583c68c9b7511d10
 
 ### Get Java via the package manager
 RUN apk update \
@@ -19,6 +19,8 @@ rm -r /root/.cache
 
 WORKDIR /app
 
-RUN wget -O paris.jar https://github.com/dig-team/PARIS/releases/download/v0.3/paris_0_3.jar
+# PARIS 0.3
+RUN wget -O paris.jar https://github.com/dig-team/PARIS/releases/download/v0.3/paris_0_3.jar \
+&& echo "408a1fb8b2cbb3797948aa54d908c84c945eff316c297b09648d51d1793de930  paris.jar" | sha256sum -c -
 
 ADD wrapper/paris.sh .

@@ -11,6 +11,10 @@ cd kg-tools
 
 Each dockerized tool lives under `tools/<id>/docker/` with `make docker_build`, `make docker_test`, and `make docker_help`.
 
+How to get the images KGpipe needs, and what does not work yet:
+[docs/IMAGES.md](docs/IMAGES.md). How to offer a tool as a KGpipe task:
+[docs/EXTERNAL_TASKS.md](docs/EXTERNAL_TASKS.md).
+
 Browse the catalog in [tools/README.md](tools/README.md), or the searchable table on [GitHub Pages](https://vehnem.github.io/kg-tools/).
 
 Validate the catalog:
